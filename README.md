@@ -1,4 +1,6 @@
-# Weekly Sales Report Demo
+# Weekly Sales Report Generator
+
+**Built by Micah Jefferson**
 
 ## Service positioning
 
