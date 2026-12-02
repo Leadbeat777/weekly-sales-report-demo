@@ -3,6 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from app import app, generate_report
+from email_drafter import draft_follow_up
 
 
 class ReportTests(unittest.TestCase):
@@ -32,6 +33,21 @@ class ReportTests(unittest.TestCase):
         response = client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Weekly Sales Report", response.data)
+
+
+class EmailDrafterTests(unittest.TestCase):
+    def test_follow_up_uses_only_provided_details(self):
+        draft = draft_follow_up(
+            "Amina",
+            "Acme Ltd",
+            "the sales report",
+            "Could you share the latest CSV?",
+        )
+
+        self.assertIn("Hi Amina,", draft)
+        self.assertIn("sales report at Acme Ltd", draft)
+        self.assertIn("Could you share the latest CSV?", draft)
+        self.assertIn("[Your name]", draft)
 
 
 if __name__ == "__main__":
