@@ -33,6 +33,30 @@ class ReportTests(unittest.TestCase):
         response = client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Weekly Sales Report", response.data)
+        self.assertIn(b'href="/pricing"', response.data)
+
+    def test_pricing_page_shows_services_and_all_tiers(self):
+        client = app.test_client()
+        response = client.get("/pricing")
+
+        self.assertEqual(response.status_code, 200)
+        for content in (
+            b"Weekly Sales Report Automation",
+            b"Client Follow-up Email Drafter",
+            b"Document Analyzer",
+            b"Basic",
+            b"Standard",
+            b"Premium",
+            b"KES 10,000",
+            b"KES 18,000",
+            b"KES 28,000",
+            b"90-day support",
+        ):
+            self.assertIn(content, response.data)
+        self.assertEqual(response.data.count(b'<article class="tier'), 9)
+        self.assertEqual(response.data.count(b"KES 10,000"), 3)
+        self.assertEqual(response.data.count(b"KES 18,000"), 3)
+        self.assertEqual(response.data.count(b"KES 28,000"), 3)
 
 
 class EmailDrafterTests(unittest.TestCase):

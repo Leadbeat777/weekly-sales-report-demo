@@ -30,6 +30,14 @@
 python email_drafter.py --name "Amina" --company "Acme Ltd" --context "the sales report" --next-step "Could you share the latest CSV?"
 ```
 
+### 3. Document Analyzer
+
+**Problem solved:** Manually reviewing business documents to find key information takes time.
+
+**What it does:** A proposed service to extract agreed information from a client's documents, with basic, standard, and premium packages.
+
+**See the pricing example:** Run the Flask app below and open `http://127.0.0.1:5000/pricing` for the three services and their package inclusions.
+
 ## Run the sales report app
 
 ```powershell
@@ -37,7 +45,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` and upload `sample_sales.csv` or a CSV with these columns:
+Open `http://127.0.0.1:5000` and upload `sample_sales.csv` or a CSV with these columns. Open `http://127.0.0.1:5000/pricing` to view the service pricing table:
 
 ```text
 date,product,region,units,revenue
